@@ -20,7 +20,6 @@ namespace AoC
         readonly Int64 resultA3 = 30;
         readonly Int64 resultA4 = 35;
 
-        readonly Int64 resultB = 0;
 
         [Fact]
         public void Day02a()
@@ -42,17 +41,38 @@ namespace AoC
             Console.WriteLine("Day02a : {0}   Time: {1}", result, sw.ElapsedMilliseconds);
         }
 
+        readonly string input5 =
+@"rybryb";
+        readonly string input6 =
+@"vrvbvg";
+        readonly string input7 =
+@"groovyyoyo";
+        readonly string input8 =
+@"roygbvroygbvroygbv";
+
+        readonly Int64 resultB5 = 32;
+        readonly Int64 resultB6 = 33;
+        readonly Int64 resultB7 = 55;
+        readonly Int64 resultB8 = 103;
 
         [Fact]
         public void Day02b()
         {
             var sw = Stopwatch.StartNew();
-            var lines = input.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
-
+            var lines = input5.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
             var result = Day02.Day02b(lines);
-            Assert.Equal(resultB, result);
+            Assert.Equal(resultB5, result);
+            var lines6 = input6.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+            var result6 = Day02.Day02b(lines6);
+            Assert.Equal(resultB6, result6);
+            var lines7 = input7.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+            var result7 = Day02.Day02b(lines7);
+            Assert.Equal(resultB7, result7);
+            var lines8 = input8.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+            var result8 = Day02.Day02b(lines8);
+            Assert.Equal(resultB8, result8);
 
-            Console.WriteLine("Day02b : {0}   Time: {1}", result, sw.ElapsedMilliseconds);
+            Console.WriteLine("Day02b : {0}   Time: {1}", result8, sw.ElapsedMilliseconds);
         }
 
         public Day02Test(ITestOutputHelper output)

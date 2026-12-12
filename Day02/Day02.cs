@@ -24,7 +24,13 @@ namespace AoC
 
         public static Int64 Day02b(string[] input)
         {
-            return 0;
+            var pattern = "roygbv";
+            var maxPattern = pattern.Substring(1) + pattern[0];
+
+            var sorted = input[0].ToList();
+            sorted.Sort((a, b) => maxPattern.IndexOf(b).CompareTo(maxPattern.IndexOf(a)));
+            string[] lines = new string[] { new string(sorted.ToArray()) };
+            return Day02a(lines);
         }
 
 
