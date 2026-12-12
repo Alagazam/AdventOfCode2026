@@ -6,15 +6,24 @@ namespace AoC
 {
     public class Day03Test
     {
-        readonly string input =
+           readonly string input =
 @".##..
 .##.#
 .....
 #.##.
 ..##.";
 
+        readonly string input2 =
+@"#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#";
+
         readonly Int64 resultA = 2;
-        readonly Int64 resultB = 0;
+        readonly Int64 resultB = 6;
 
         [Fact]
         public void Day03a()
@@ -33,7 +42,7 @@ namespace AoC
         public void Day03b()
         {
             var sw = Stopwatch.StartNew();
-            var lines = input.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+            var lines = input2.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
 
             var result = Day03.Day03b(lines);
             Assert.Equal(resultB, result);

@@ -33,7 +33,43 @@ namespace AoC
 
         public static Int64 Day03b(string[] input)
         {
-            return 0;
+            var count = 0;
+            foreach (var row in Enumerable.Range(0, input.Length - 1))
+            {
+                foreach (var col in Enumerable.Range(0, input[row].Length - 1))
+                {
+                    if (input[row][col] == '#')
+                    {
+                        foreach (var col2 in Enumerable.Range(col + 1, input[row].Length - col - 1))
+                        {
+                            foreach (var row2 in Enumerable.Range(row, input.Length - row - 1))
+                            {
+                                if (input[row2][col2] == '#')
+                                {
+                                    var dR = row2 - row;
+                                    var dC = col2 - col;
+                                    var row3 = row + dC;
+                                    var col3 = col - dR;
+                                    var row4 = row2 + dC;
+                                    var col4 = col2 - dR;
+
+                                    if (row3 >= 0 && row3 < input.Length
+                                        && col3 >= 0 && col3 < input[row3].Length
+                                        && row4 >= 0 && row4 < input.Length
+                                        && col4 >= 0 && col4 < input[row4].Length
+                                        && input[row3][col3] == '#'
+                                        && input[row4][col4] == '#'
+                                        )
+                                    {
+                                        count++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return count;
         }
 
 
