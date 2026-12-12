@@ -30,7 +30,7 @@ namespace AoC
 76";
 
         readonly Int64 resultA = 186276;
-        readonly Int64 resultB = 0;
+        readonly Int64 resultB = 193050;
 
         [Fact]
         public void Day01a()
