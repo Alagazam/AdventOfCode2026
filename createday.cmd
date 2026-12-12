@@ -9,4 +9,4 @@ cd Day%DAY%
 sed -i -b -- 's/Day00/Day%DAY%/g' *
 cd ..
 
-curl --output Day%DAY%\Day%DAY%.txt https://adventofcode.com/2025/day/%1/input --cookie "session=%AoCcookie%"
+curl --output Day%DAY%\Day%DAY%.txt https://adventofcode.com/2026/day/%1/input --cookie "session=%AoCcookie%"
