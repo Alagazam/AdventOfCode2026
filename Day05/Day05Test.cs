@@ -10,7 +10,7 @@ namespace AoC
 @"[9] [*9] [/2] [1->9] [oct] [bksp]";
 
         readonly Int64 resultA = 4268;
-        readonly Int64 resultB = 0;
+        readonly Int64 resultB = 35332647;
         [Fact]
         public void Press()
         {
@@ -18,14 +18,22 @@ namespace AoC
             Assert.Equal(99, Day05.Press("[9]", 9));
             Assert.Equal(999, Day05.Press("[9]", 99));
             Assert.Equal(9999, Day05.Press("[9]", 999));
-            Assert.Equal(99999, Day05.Press("[9]", 9999));
-            Assert.Equal(99999, Day05.Press("[1->9]", 19999));
+            Assert.Equal(9999, Day05.Press("[9]", 9999));
 
-            Assert.Equal(1999, Day05.Press("[bksp]", 19999));
-            Assert.Equal(47037, Day05.Press("[oct]", 19999));
+            Assert.Equal(9999, Day05.Press("[1->9]", 1999));
+
+            Assert.Equal(0, Day05.Press("[bksp]", 1));
+            Assert.Equal(199, Day05.Press("[bksp]", 1999));
+
+            Assert.Equal(3717, Day05.Press("[oct]", 1999));
+            Assert.Equal(5999, Day05.Press("[oct]", 5999));
 
             Assert.Equal(891, Day05.Press("[*9]", 99));
-            Assert.Equal(11, Day05.Press("[/9]", 99));
+            Assert.Equal(2999, Day05.Press("[*9]", 2999));
+
+            Assert.Equal(10, Day05.Press("[/9]", 98));
+            Assert.Equal(1, Day05.Press("[/9]", 9));
+            Assert.Equal(0, Day05.Press("[/9]", 8));
         }
 
         [Fact]
